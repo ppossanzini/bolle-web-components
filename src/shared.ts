@@ -17,14 +17,22 @@ export interface BolleItem {
 /** `auto` points the narrow corner at the opener; `none` keeps all four corners equal. */
 export type SurfaceTail = "auto" | "none";
 
-/** Points the narrow corner of a floating surface toward the element it came from. */
-export function placeTail(
-  surface: HTMLElement,
-  anchor: DOMRect,
-  /** Final position when known; measuring during the entry animation reads a scaled box. */
-  target?: { left: number; top: number; width: number; height: number },
-) {
-  const box = target ?? surface.getBoundingClientRect();
+/** Narrow corner of a surface, as written in `data-tail`. */
+export type SurfaceCorner =
+  | "top-left"
+  | "top-right"
+  | "bottom-right"
+  | "bottom-left";
+
+export interface Box {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/** Corner of `box` that faces `anchor`, so the tail always points at the opener. */
+export function cornerTowards(box: Box, anchor: Box): SurfaceCorner {
   const vertical =
     box.top + box.height / 2 >= anchor.top + anchor.height / 2
       ? "top"
@@ -34,7 +42,20 @@ export function placeTail(
     box.left + box.width / 2 >= anchor.left + anchor.width / 2 - 2
       ? "left"
       : "right";
-  surface.dataset.tail = `${vertical}-${horizontal}`;
+  return `${vertical}-${horizontal}`;
+}
+
+/** Points the narrow corner of a floating surface toward the element it came from. */
+export function placeTail(
+  surface: HTMLElement,
+  anchor: DOMRect,
+  /** Final position when known; measuring during the entry animation reads a scaled box. */
+  target?: Box,
+) {
+  surface.dataset.tail = cornerTowards(
+    target ?? surface.getBoundingClientRect(),
+    anchor,
+  );
 }
 
 /**
@@ -46,7 +67,7 @@ export function applyTail(
   surface: HTMLElement,
   tail: SurfaceTail,
   anchor: DOMRect,
-  target?: { left: number; top: number; width: number; height: number },
+  target?: Box,
 ) {
   if (tail === "none") surface.dataset.tail = "none";
   else placeTail(surface, anchor, target);

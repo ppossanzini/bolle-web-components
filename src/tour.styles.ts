@@ -49,28 +49,10 @@ export const tourStyles = css`
     max-block-size: calc(100vh - 32px);
     overflow: auto;
     padding: 20px;
-    border-radius: var(--bb-radius) var(--bb-radius) var(--bb-radius)
-      var(--bb-tail);
+    border-radius: var(--bb-shape, var(--bb-radius));
     background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface);
     box-shadow: var(--bb-float-4, var(--md-sys-elevation-level4));
-  }
-
-  /* The narrow corner points at the highlighted element. */
-  .card[data-tail="below"] {
-    border-start-start-radius: var(--bb-tail);
-  }
-
-  .card[data-tail="above"] {
-    border-end-start-radius: var(--bb-tail);
-  }
-
-  .card[data-tail="end"] {
-    border-start-start-radius: var(--bb-tail);
-  }
-
-  .card[data-tail="start"] {
-    border-start-end-radius: var(--bb-tail);
   }
 
   .counter {

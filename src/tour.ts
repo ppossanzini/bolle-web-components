@@ -1,7 +1,12 @@
 import { html, nothing } from "lit";
 import type { PropertyValues } from "lit";
 import { styleMap } from "lit/directives/style-map.js";
-import { BolleElement } from "./shared.js";
+import {
+  BolleElement,
+  cornerTowards,
+  type Box,
+  type SurfaceCorner,
+} from "./shared.js";
 import { commonStyles } from "./shared.styles.js";
 import { tourStyles } from "./tour.styles.js";
 import { tourLabels, type TourLabels } from "./localization.js";
@@ -19,17 +24,10 @@ export interface TourStep {
   actionLabel?: string;
 }
 
-interface Box {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-}
+type CardBox = { left: number; top: number };
 
-interface CardPosition {
-  left: number;
-  top: number;
-  tail: "below" | "above" | "start" | "end";
+interface CardPosition extends CardBox {
+  tail: SurfaceCorner | "none";
 }
 
 const FOCUSABLE =
@@ -314,34 +312,29 @@ export class BolleTour extends BolleElement {
   private position(): CardPosition {
     const size = this.cardSize;
     const viewport = { width: window.innerWidth, height: window.innerHeight };
-    const centre: CardPosition = {
+    const centre: CardBox = {
       left: Math.round((viewport.width - size.width) / 2),
       top: Math.round((viewport.height - size.height) / 2),
-      tail: "below",
     };
     let next = centre;
     if (this.area) {
       const area = this.area;
-      const around: Record<Exclude<TourPlacement, "auto">, CardPosition> = {
+      const around: Record<Exclude<TourPlacement, "auto">, CardBox> = {
         bottom: {
           left: Math.round(area.left + area.width / 2 - size.width / 2),
           top: Math.round(area.top + area.height + GAP),
-          tail: "below",
         },
         top: {
           left: Math.round(area.left + area.width / 2 - size.width / 2),
           top: Math.round(area.top - size.height - GAP),
-          tail: "above",
         },
         end: {
           left: Math.round(area.left + area.width + GAP),
           top: Math.round(area.top + area.height / 2 - size.height / 2),
-          tail: "end",
         },
         start: {
           left: Math.round(area.left - size.width - GAP),
           top: Math.round(area.top + area.height / 2 - size.height / 2),
-          tail: "start",
         },
       };
       const wanted: Exclude<TourPlacement, "auto">[] =
@@ -353,7 +346,7 @@ export class BolleTour extends BolleElement {
                 "auto"
               >,
             ];
-      const fits = (position: CardPosition) =>
+      const fits = (position: CardBox) =>
         position.left >= MARGIN &&
         position.top >= MARGIN &&
         position.left + size.width <= viewport.width - MARGIN &&
@@ -362,8 +355,7 @@ export class BolleTour extends BolleElement {
     }
     const clamp = (value: number, min: number, max: number) =>
       Math.round(Math.max(min, Math.min(value, max)));
-    next = {
-      ...next,
+    const clamped: CardBox = {
       left: clamp(
         next.left,
         MARGIN,
@@ -375,7 +367,14 @@ export class BolleTour extends BolleElement {
         Math.max(MARGIN, viewport.height - size.height - MARGIN),
       ),
     };
-    return next;
+    // The corner follows the final box, so clamping never points the tail away
+    // from the target. A centred card has nothing to point at.
+    return {
+      ...clamped,
+      tail: this.area
+        ? cornerTowards({ ...clamped, ...size }, this.area)
+        : "none",
+    };
   }
 
   protected render() {

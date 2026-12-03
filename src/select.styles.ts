@@ -34,7 +34,8 @@ export const selectStyles = css`
     border-color: var(--md-sys-color-error);
   }
   .control:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: -2px;
   }
   .field-label {

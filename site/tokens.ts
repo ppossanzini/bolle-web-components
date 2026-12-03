@@ -17,6 +17,7 @@ import {
 } from "@material/material-color-utilities";
 import { l, m } from "./i18n.js";
 import { applyPins, familyRoles, readableTone } from "./token-pins.js";
+import { GEL_ITALIA, gelScheme } from "../src/gel-scheme.js";
 
 export { contrastRatio } from "./color-math.js";
 
@@ -792,6 +793,8 @@ export function hctScheme(
 export const FONT_STACKS: Record<string, string> = {
   Figtree: "Figtree, system-ui, sans-serif",
   Fredoka: "Fredoka, Figtree, system-ui, sans-serif",
+  "Titillium Web": '"Titillium Web", system-ui, sans-serif',
+  Lora: "Lora, Georgia, serif",
   Sistema: "system-ui, sans-serif",
   Georgia: "Georgia, serif",
   Times: "'Times New Roman', serif",
@@ -815,26 +818,59 @@ export const THEME_PRESETS: ThemePreset[] = [
   { id: "oceano", label: m("Oceano"), seed: "#00639b" },
   { id: "ambra", label: m("Ambra"), seed: "#7a5900" },
   { id: "grafite", label: m("Grafite"), seed: "#5a6068" },
+  { id: "gel", label: m("Gel · .italia"), seed: GEL_ITALIA.primary },
 ];
+
+/** Preset that switches the Gel variant of gel.css on instead of deriving from a seed. */
+export const GEL_PRESET_ID = "gel";
 
 export const DEFAULT_THEME_PRESET = THEME_PRESETS[0];
 
 export const themePreset = (id: string): ThemePreset =>
   THEME_PRESETS.find((preset) => preset.id === id) ?? DEFAULT_THEME_PRESET;
 
+/** Sets or removes `data-variant="gel"` on the root to follow the chosen preset. */
+export function applyVariant(presetId: string): void {
+  const root = document.documentElement;
+  if (presetId === GEL_PRESET_ID) root.dataset.variant = "gel";
+  else delete root.dataset.variant;
+}
+
+const GEL_ROLES = COLOR_ROLES.filter((role) => !role.prefix).map(
+  (role) => role.token,
+);
+
+/** Gel colour roles for the site editor: the same scheme gel.css is generated from. */
+export const gelColors = (theme: ThemeName, contrast = 0) =>
+  gelScheme(GEL_ROLES, theme === "dark", contrast);
+
 export const presetTokenSet = (
   theme: ThemeName,
   presetId: string = DEFAULT_THEME_PRESET.id,
   pins: Record<string, string> = {},
-): TokenSet => ({
-  colors: hctScheme(themePreset(presetId).seed, theme, { pins }),
-  shapes: Object.fromEntries(
-    SHAPE_TOKENS.map((shape) => [shape.token, shape.fallback]),
-  ),
-  brandFont: "Figtree",
-  plainFont: "Figtree",
-  baseSize: 16,
-});
+): TokenSet =>
+  presetId === GEL_PRESET_ID
+    ? {
+        colors: gelColors(theme),
+        shapes: Object.fromEntries(
+          SHAPE_TOKENS.map((shape) => [
+            shape.token,
+            shape.token === "none" ? 0 : 4,
+          ]),
+        ),
+        brandFont: "Titillium Web",
+        plainFont: "Titillium Web",
+        baseSize: 16,
+      }
+    : {
+        colors: hctScheme(themePreset(presetId).seed, theme, { pins }),
+        shapes: Object.fromEntries(
+          SHAPE_TOKENS.map((shape) => [shape.token, shape.fallback]),
+        ),
+        brandFont: "Figtree",
+        plainFont: "Figtree",
+        baseSize: 16,
+      };
 
 export const defaultTokenSet = (theme: ThemeName): TokenSet =>
   presetTokenSet(theme);

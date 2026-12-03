@@ -408,6 +408,35 @@ const messages: Record<string, string> = {
   "Gonfia un tema da un solo colore.":
     "Gonfle un thème à partir d'une seule couleur.",
   "Gradiente conico completo": "Dégradé conique complet",
+  "Gel · .italia": "Gel · .italia",
+  "Con Gel la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.":
+    "Avec Gel, la densité compacte ramène les cibles à 36px, sous les 44px du critère WCAG 2.5.5 (AAA) : évaluez si le service peut l'accepter.",
+  "Bolle non include dati Pantone, che sono proprietari: importa la palette di cui hai la licenza come JSON o CSV con codice, nome ed esadecimale.":
+    "Bolle n'inclut aucune donnée Pantone, qui est propriétaire : importez la palette dont vous avez la licence en JSON ou CSV avec code, nom et hexadécimal.",
+  "Cerca per codice o nome":
+    "Rechercher par code ou nom",
+  "Colori di {name}":
+    "Couleurs de {name}",
+  "Il file non contiene colori leggibili: servono un codice e un valore esadecimale per riga.":
+    "Le fichier ne contient aucune couleur lisible : chaque ligne doit avoir un code et une valeur hexadécimale.",
+  "Importa palette":
+    "Importer une palette",
+  "Nessun colore corrisponde.":
+    "Aucune couleur ne correspond.",
+  "Palette nominata":
+    "Palette nommée",
+  "Palette nominate":
+    "Palettes nommées",
+  "Più vicino a {color}:":
+    "Plus proche de {color} :",
+  "Primary esatto":
+    "Primary exact",
+  "Rimuovi":
+    "Supprimer",
+  "Tema generato da {code}":
+    "Thème généré à partir de {code}",
+  "Usa come seme":
+    "Utiliser comme graine",
   "Grafite": "Graphite",
   "Grassetto": "Gras",
   "Gruppo con selezione singola o multipla, navigazione da tastiera e geometria connessa.":

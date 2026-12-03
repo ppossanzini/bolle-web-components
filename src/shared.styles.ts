@@ -3,8 +3,8 @@ import { css } from "lit";
 /** Bolle signature: tail corner toward the origin, inflate on open, pop on close. */
 export const bolleStyles = css`
   :host {
-    -webkit-user-select: none;
-    user-select: none;
+    -webkit-user-select: var(--bb-user-select, none);
+    user-select: var(--bb-user-select, none);
   }
   /* Scrollbars without arrow buttons, so both ends of track and thumb stay round. */
   :host::-webkit-scrollbar,
@@ -99,12 +99,12 @@ export const bolleStyles = css`
   }
   [popover][data-tail]:not(:popover-open) {
     opacity: 0;
-    scale: 1.05;
+    scale: var(--bb-pop-scale, 1.05);
   }
   @keyframes bb-inflate {
     from {
       opacity: 0;
-      scale: 0.6;
+      scale: var(--bb-inflate-scale, 0.6);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -150,7 +150,8 @@ export const commonStyles = css`
   .button:focus-visible,
   .chip label:has(input:focus-visible),
   .chip :is(button, a):focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 1px;
   }
   :host([selected]),

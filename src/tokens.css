@@ -603,6 +603,14 @@
       var(--md-sys-motion-easing-emphasized-decelerate);
   --bb-bob-distance: 2px;
   --bb-bob-duration: 6s;
+  --bb-bob-rotate: 0.15deg;
+  --bb-inflate-scale: 0.6;
+  --bb-pop-scale: 1.05;
+  /* Accessibility switches; the Gel variant (gel.css) tightens them. Focus width and
+     colour stay unset here so each control keeps its own fallback:
+     --bb-focus-width, --bb-focus-color. */
+  --bb-user-select: none;
+  --bb-link-decoration: none;
 }
 @media (update: slow), (prefers-reduced-transparency: reduce) {
   :root {
@@ -613,6 +621,9 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bb-shine-color: rgb(255 255 255 / 0.22);
+  /* In dark the lowest container is the darkest: a modal takes a light one instead,
+     one step below highest so filled fields inside it still show. */
+  --md-comp-dialog-container-color: var(--md-sys-color-surface-container-high);
   --md-sys-color-on-primary: #2300a3;
   --md-sys-color-on-secondary: #302e42;
   --md-sys-color-primary-container: #381dcf;

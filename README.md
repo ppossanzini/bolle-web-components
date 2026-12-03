@@ -369,6 +369,104 @@ indicator, dialog container transform, carousel item morph, extended FAB
 collapse on scroll and icon delivery through Material Symbols (the demo uses
 inline Tabler SVG).
 
+## Gel variant
+
+Gel is an opt-in variant for public-administration services. It applies the Design
+System .italia look and a stricter accessibility profile on top of `tokens.css`.
+It is not an official .italia or AgID package and carries no conformance claim.
+
+```html
+<html data-variant="gel">
+  <link rel="stylesheet" href="bolle-web-components/tokens.css" />
+  <link rel="stylesheet" href="bolle-web-components/typography.css" />
+  <link rel="stylesheet" href="bolle-web-components/gel.css" />
+</html>
+```
+
+| Area | Gel |
+| --- | --- |
+| Colour | .italia primary `#0066CC`, error `#CC334D`, success `#008055` and text `#262626` on the M3 roles; warning `#CC7A00` does not reach 4.5:1 and uses a darker tone of its palette. Dark theme, medium and high contrast are derived from the same palettes (Gel extension). |
+| Type | Titillium Web for display, brand and plain text; Lora available as `--gel-typeface-serif`. Fonts served locally (OFL). |
+| Shape | 4px corners (`radius.smooth`), no tail. Buttons, segmented and split buttons, search, navigation indicators, menus, snackbar and tooltip actions, toolbar, picker trigger and pagination use their `--bolle-<component>-shape` token; switches stay pills, circles and tracks keep `corner-full`. |
+| Decoration | Film, reflection and glass off; neutral shadows (Gel extension). |
+| Motion | No squish, wobble, inflate, pop or bob, whatever the system setting. |
+| Focus | Solid 3px outline in the primary role. |
+| Text | Text inside components can be selected (`--bb-user-select: text`); links are underlined. |
+
+`data-theme`, `data-contrast` and `data-density` combine with `data-variant`. The
+compact density is allowed but brings targets to 36px, below WCAG 2.5.5 (AAA).
+`npm run gel` regenerates `public/gel.css` from `src/gel-scheme.ts`. The
+documentation site offers Gel in the colour scheme selector.
+
+## Colour generation
+
+`bolle-web-components/colors` generates a theme from a seed with the same
+algorithm that writes `tokens.css`, so an application does not need a Material
+tool. Material's own schemes cap the primary chroma, which is why their themes
+look pastel; Bolle keeps the primary palette at the full chroma of the seed.
+
+```ts
+import {
+  applyBolleTheme,
+  bolleScheme,
+  bolleThemeCss,
+} from "bolle-web-components/colors";
+
+// Stylesheet with light, dark and contrast presets; load it after tokens.css.
+const css = bolleThemeCss("#0E7C86");
+
+// Or apply one scheme at runtime.
+applyBolleTheme("#0E7C86", { dark: false, contrast: 0 });
+
+// Roles as data: { primary: "#006972", "on-primary": "#ffffff", ... }
+const roles = bolleScheme("#0E7C86", { keepSeed: true });
+```
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `dark` | `false` | Dark scheme |
+| `contrast` | `0` | `0` standard, `0.5` medium, `1` high |
+| `variant` | `"tonal-spot"` | Material scheme for secondary, tertiary and neutrals |
+| `fullChroma` | `true` | Primary at the seed chroma; `false` gives Material's softer primary |
+| `keepSeed` | `false` | The seed itself becomes `primary` in the light scheme |
+| `surfaces` | `"tinted"` | `"tinted"`, `"soft"` or `"white"` neutrals |
+
+`success` and `warning` keep a fixed hue whatever the seed. The module also
+exports `gelScheme`, the Gel roles.
+
+### Named palettes
+
+The same module reads named palettes, so a colour can come from a brand book
+instead of a colour wheel. Bolle ships two open palettes in `OPEN_PALETTES`:
+the CSS named colours and Design System .italia. It ships **no Pantone data**:
+Pantone values are proprietary, so an application imports the palette it holds
+a licence for.
+
+```ts
+import {
+  OPEN_PALETTES,
+  bolleScheme,
+  nearestColors,
+  parsePalette,
+  searchPalette,
+} from "bolle-web-components/colors";
+
+// JSON: [{ code, name?, hex }], { name?, source?, colors: [...] } or { code: hex }.
+// CSV: code, name and hex columns in any order, separated by , ; or tab.
+const brand = parsePalette(await file.text(), { name: "Brand" });
+
+const [match] = nearestColors(brand, "#0e7c86"); // { code, hex, distance }
+const reds = searchPalette(brand, "red");
+
+// A named colour is a seed like any other, or the exact primary.
+const roles = bolleScheme(match.hex, { keepSeed: true });
+```
+
+`distance` is the OKLab ΔE × 100: under 2 the two colours are hard to tell
+apart. On the documentation site the Design tokens page has a named palette
+picker: a colour becomes the seed or the exact primary, and every role editor
+can pick from the same palettes. Imported palettes stay in the browser.
+
 ## HTML usage
 
 ```html

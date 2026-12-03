@@ -402,6 +402,35 @@ const messages: Record<string, string> = {
   "Giorno": "Day",
   "Gonfia un tema da un solo colore.": "Inflate a theme from a single color.",
   "Gradiente conico completo": "Full conic gradient",
+  "Gel · .italia": "Gel · .italia",
+  "Con Gel la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.":
+    "With Gel the compact density brings targets to 36px, below the 44px of WCAG 2.5.5 (AAA): decide whether the service can accept it.",
+  "Bolle non include dati Pantone, che sono proprietari: importa la palette di cui hai la licenza come JSON o CSV con codice, nome ed esadecimale.":
+    "Bolle ships no Pantone data, which is proprietary: import the palette you hold a licence for as JSON or CSV with code, name and hex.",
+  "Cerca per codice o nome":
+    "Search by code or name",
+  "Colori di {name}":
+    "{name} colours",
+  "Il file non contiene colori leggibili: servono un codice e un valore esadecimale per riga.":
+    "The file holds no readable colours: each row needs a code and a hex value.",
+  "Importa palette":
+    "Import palette",
+  "Nessun colore corrisponde.":
+    "No colour matches.",
+  "Palette nominata":
+    "Named palette",
+  "Palette nominate":
+    "Named palettes",
+  "Più vicino a {color}:":
+    "Nearest to {color}:",
+  "Primary esatto":
+    "Exact primary",
+  "Rimuovi":
+    "Remove",
+  "Tema generato da {code}":
+    "Theme generated from {code}",
+  "Usa come seme":
+    "Use as seed",
   "Grafite": "Graphite",
   "Grassetto": "Bold",
   "Gruppo con selezione singola o multipla, navigazione da tastiera e geometria connessa.":

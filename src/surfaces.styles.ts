@@ -133,7 +133,7 @@ export const surfaceStyles = css`
   :host([variant="floating"]) .toolbar {
     gap: var(--md-comp-toolbar-floating-gap, 4px);
     padding: var(--md-comp-toolbar-floating-padding, 8px);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(--bolle-toolbar-shape, var(--md-sys-shape-corner-full));
     box-shadow: var(--md-sys-elevation-level3);
   }
   :host([color="vibrant"]) .toolbar {

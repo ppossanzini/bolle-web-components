@@ -43,6 +43,7 @@ import underline from "@tabler/icons/outline/underline.svg?raw";
 import users from "@tabler/icons/outline/users.svg?raw";
 import mapPin from "@tabler/icons/outline/map-pin.svg?raw";
 import alertTriangle from "@tabler/icons/outline/alert-triangle.svg?raw";
+import upload from "@tabler/icons/outline/upload.svg?raw";
 import alertCircle from "@tabler/icons/outline/alert-circle.svg?raw";
 import check from "@tabler/icons/outline/check.svg?raw";
 import gauge from "@tabler/icons/outline/gauge.svg?raw";
@@ -98,6 +99,7 @@ const icons: Record<string, string> = {
   users,
   "map-pin": mapPin,
   "alert-triangle": alertTriangle,
+  upload,
   "alert-circle": alertCircle,
   "check": check,
   "gauge": gauge,

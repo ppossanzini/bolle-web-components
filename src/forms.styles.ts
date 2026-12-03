@@ -94,7 +94,8 @@ export const formStyles = css`
   }
   input[type="checkbox"]:focus-visible,
   input[type="radio"]:focus-visible {
-    outline: 2px solid var(--md-sys-color-secondary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-secondary));
     outline-offset: 2px;
   }
   input[type="checkbox"][aria-invalid="true"],
@@ -120,7 +121,7 @@ export const formStyles = css`
     flex: 0 0 auto;
     inline-size: var(--md-comp-switch-width);
     block-size: var(--md-comp-switch-height);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(--bolle-switch-shape, var(--md-sys-shape-corner-full));
     border: var(--md-comp-selection-outline-width, 2px) solid
       var(--md-sys-color-outline);
     background: var(--md-sys-color-surface-container-highest);
@@ -139,7 +140,7 @@ export const formStyles = css`
     block-size: var(--md-comp-switch-handle-size-off, 16px);
     inset-block-start: var(--md-comp-switch-handle-offset-block-off, 6px);
     inset-inline-start: var(--md-comp-switch-handle-offset-inline-off, 8px);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(--bolle-switch-shape, var(--md-sys-shape-corner-full));
     background: var(--md-sys-color-outline);
     color: var(--md-sys-color-surface-container-highest);
     transition:
@@ -186,7 +187,8 @@ export const formStyles = css`
     display: grid;
   }
   :host([switch]) input:focus-visible + .switch-ui {
-    outline: 2px solid var(--md-sys-color-secondary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-secondary));
     outline-offset: 2px;
   }
   :host([switch]) input:disabled + .switch-ui {
@@ -224,7 +226,7 @@ export const formStyles = css`
     min-block-size: var(--md-comp-search-bar-height, 56px);
     padding-inline: var(--md-comp-search-bar-leading-space)
       var(--md-comp-search-bar-trailing-space);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(--bolle-search-shape, var(--md-sys-shape-corner-full));
     background: var(--md-sys-color-surface-container-high);
   }
   .search form .field {
@@ -258,7 +260,8 @@ export const formStyles = css`
     outline: none;
   }
   .search form:focus-within {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: -2px;
   }
   .search[data-layout="full-screen"] form {
@@ -320,7 +323,8 @@ export const formStyles = css`
     padding-block: var(--md-comp-field-padding-block-start);
   }
   .field label:focus-within {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: -2px;
   }
   .field-label {
@@ -485,19 +489,32 @@ export const formStyles = css`
   }
   fieldset label:first-of-type {
     border-inline-start-width: 1px;
-    border-start-start-radius: var(--md-sys-shape-corner-full);
-    border-end-start-radius: var(--md-sys-shape-corner-full);
+    border-start-start-radius: var(
+      --bolle-segmented-buttons-shape,
+      var(--md-sys-shape-corner-full)
+    );
+    border-end-start-radius: var(
+      --bolle-segmented-buttons-shape,
+      var(--md-sys-shape-corner-full)
+    );
   }
   fieldset label:last-of-type {
-    border-start-end-radius: var(--md-sys-shape-corner-full);
-    border-end-end-radius: var(--md-sys-shape-corner-full);
+    border-start-end-radius: var(
+      --bolle-segmented-buttons-shape,
+      var(--md-sys-shape-corner-full)
+    );
+    border-end-end-radius: var(
+      --bolle-segmented-buttons-shape,
+      var(--md-sys-shape-corner-full)
+    );
   }
   fieldset label:has(input:checked) {
     background: var(--md-sys-color-secondary-container);
     color: var(--md-sys-color-on-secondary-container);
   }
   fieldset label:has(input:focus-visible) {
-    outline: 3px solid var(--md-sys-color-secondary);
+    outline: var(--bb-focus-width, 3px) solid
+      var(--bb-focus-color, var(--md-sys-color-secondary));
     outline-offset: 2px;
   }
   fieldset input {
@@ -527,7 +544,10 @@ export const formStyles = css`
     flex-wrap: nowrap;
     gap: var(--md-comp-segmented-button-gap, 2px);
     padding: var(--md-comp-segmented-button-padding, 4px);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-segmented-buttons-shape,
+      var(--md-sys-shape-corner-full)
+    );
     background: var(--md-sys-color-surface-container-high);
     max-inline-size: 100%;
     overflow-x: auto;
@@ -544,7 +564,10 @@ export const formStyles = css`
   }
   fieldset .segments label {
     border: 0;
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-segmented-buttons-shape,
+      var(--md-sys-shape-corner-full)
+    );
   }
   fieldset label {
     z-index: 1;
@@ -561,7 +584,10 @@ export const formStyles = css`
     inline-size: var(--drop-w, 0);
     block-size: var(--drop-h, 0);
     translate: var(--drop-x, 0) var(--drop-y, 0);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-segmented-buttons-shape,
+      var(--md-sys-shape-corner-full)
+    );
     background: var(--md-sys-color-secondary-container);
     transition:
       translate var(--bb-tension-duration) var(--bb-tension),

@@ -214,7 +214,8 @@ export const sidebarStyles = css`
   }
   .row:focus-visible,
   .rail-item:focus-visible .indicator {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 1px;
   }
   .row:focus-visible::after,
@@ -309,7 +310,10 @@ export const sidebarStyles = css`
     place-items: center;
     inline-size: var(--md-comp-navigation-rail-indicator-width);
     block-size: var(--md-comp-navigation-rail-indicator-height);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-sidebar-indicator-shape,
+      var(--md-sys-shape-corner-full)
+    );
   }
   .rail-item.active .indicator,
   .rail-item[aria-expanded="true"] .indicator {
@@ -364,7 +368,8 @@ export const sidebarStyles = css`
     opacity: 1;
   }
   .grip:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 1px;
   }
   @media (forced-colors: active) {

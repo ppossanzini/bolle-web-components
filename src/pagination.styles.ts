@@ -59,7 +59,10 @@ export const paginationStyles = css`
     block-size: 36px;
     padding: 0 6px;
     border: 0;
-    border-radius: var(--md-sys-shape-corner-full, 9999px);
+    border-radius: var(
+      --bolle-pagination-page-shape,
+      var(--md-sys-shape-corner-full, 9999px)
+    );
     background: transparent;
     color: inherit;
     font: var(--md-sys-typescale-label-large-font);
@@ -71,7 +74,8 @@ export const paginationStyles = css`
     background: color-mix(in srgb, currentColor 8%, transparent);
   }
   .page:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 1px;
   }
   .page[aria-current="page"] {

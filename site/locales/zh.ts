@@ -393,6 +393,35 @@ const messages: Record<string, string> = {
   "Giorno": "日",
   "Gonfia un tema da un solo colore.": "用一种颜色吹出整套主题。",
   "Gradiente conico completo": "完整锥形渐变",
+  "Gel · .italia": "Gel · .italia",
+  "Con Gel la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.":
+    "在 Gel 中，紧凑密度会把目标尺寸降到 36px，低于 WCAG 2.5.5（AAA）要求的 44px：请评估服务能否接受。",
+  "Bolle non include dati Pantone, che sono proprietari: importa la palette di cui hai la licenza come JSON o CSV con codice, nome ed esadecimale.":
+    "Bolle 不包含 Pantone 数据，因为它是专有的：请以 JSON 或 CSV（含代码、名称和十六进制值）导入你已获授权的色板。",
+  "Cerca per codice o nome":
+    "按代码或名称搜索",
+  "Colori di {name}":
+    "{name} 的颜色",
+  "Il file non contiene colori leggibili: servono un codice e un valore esadecimale per riga.":
+    "文件中没有可读取的颜色：每一行都需要代码和十六进制值。",
+  "Importa palette":
+    "导入色板",
+  "Nessun colore corrisponde.":
+    "没有匹配的颜色。",
+  "Palette nominata":
+    "命名色板",
+  "Palette nominate":
+    "命名色板",
+  "Più vicino a {color}:":
+    "最接近 {color}：",
+  "Primary esatto":
+    "精确 Primary",
+  "Rimuovi":
+    "移除",
+  "Tema generato da {code}":
+    "已根据 {code} 生成主题",
+  "Usa come seme":
+    "用作种子",
   "Grafite": "石墨",
   "Grassetto": "粗体",
   "Gruppo con selezione singola o multipla, navigazione da tastiera e geometria connessa.":

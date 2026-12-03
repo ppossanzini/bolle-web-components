@@ -47,7 +47,7 @@ export const ganttStyles = css`
     display: grid;
     grid-template-rows: minmax(0, 1fr);
     min-block-size: 0;
-    border-radius: 20px 20px 20px 6px;
+    border-radius: var(--bb-gantt-radius, 20px 20px 20px 6px);
     border: 1px solid var(--md-sys-color-outline-variant);
     overflow: hidden;
   }
@@ -230,7 +230,8 @@ export const ganttStyles = css`
     background: color-mix(in srgb, currentColor 12%, transparent);
   }
   .toggle:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 1px;
   }
   .toggle .icon {
@@ -337,7 +338,8 @@ export const ganttStyles = css`
   }
   .bar:focus-visible,
   .milestone:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 2px;
   }
   .bar.summary-bar {
@@ -439,7 +441,8 @@ export const ganttStyles = css`
     opacity: 1;
   }
   .link:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 2px;
   }
 
@@ -524,7 +527,7 @@ export const ganttStyles = css`
     position: fixed;
     z-index: 30;
     padding: 6px 10px;
-    border-radius: 8px;
+    border-radius: var(--bb-gantt-note-radius, 8px);
     background: var(--md-sys-color-inverse-surface);
     color: var(--md-sys-color-inverse-on-surface);
     font: var(--md-sys-typescale-label-medium-font);

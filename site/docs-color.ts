@@ -10,6 +10,7 @@ import {
 } from "./palette.js";
 import { l } from "./i18n.js";
 import { ti } from "../demo/icons.js";
+import "./docs-palette.js";
 
 const baseShade = (name: string) => {
   const family = MATERIAL_FAMILIES.find((item) => item.name === name);
@@ -42,6 +43,7 @@ export class DocsColor extends LitElement {
     previous: {},
     pinnable: { type: Boolean },
     pinned: { type: Boolean },
+    namedOpen: { state: true },
   };
 
   declare label: string;
@@ -57,6 +59,8 @@ export class DocsColor extends LitElement {
   declare pinnable: boolean;
   /** The generator keeps this colour and adapts the rest of its family. */
   declare pinned: boolean;
+  /** The named palettes render only once their section is opened. */
+  declare namedOpen: boolean;
   private dialog = createRef<BolleDialog>();
 
   constructor() {
@@ -70,6 +74,7 @@ export class DocsColor extends LitElement {
     this.previous = "";
     this.pinnable = false;
     this.pinned = false;
+    this.namedOpen = false;
   }
 
   createRenderRoot() {
@@ -308,6 +313,26 @@ export class DocsColor extends LitElement {
             ${this.swatch(WHITE, l("Bianco"), WHITE === current)}
             ${this.swatch(BLACK, l("Nero"), BLACK === current)}
           </div>
+          <details
+            class="palette-named"
+            @toggle=${(event: Event) =>
+              (this.namedOpen = (event.target as HTMLDetailsElement).open)}
+          >
+            <summary>${l("Palette nominate")}</summary>
+            ${
+              this.namedOpen
+                ? html`<docs-palette
+                    .current=${this.value}
+                    @palette-pick=${(event: Event) => {
+                      event.stopPropagation();
+                      this.choose(
+                        (event as CustomEvent<{ hex: string }>).detail.hex,
+                      );
+                    }}
+                  ></docs-palette>`
+                : null
+            }
+          </details>
         </div>
       </bolle-dialog>
     `;

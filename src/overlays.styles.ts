@@ -5,7 +5,15 @@ export const overlayStyles = css`
   }
   dialog {
     color: var(--md-sys-color-on-surface);
-    background: var(--md-sys-color-surface-container-high);
+    /* Modal surfaces take the most contrasting container, never a mid grey. */
+    background: var(
+      --md-comp-dialog-container-color,
+      var(--md-sys-color-surface-container-lowest)
+    );
+    outline: var(
+      --md-comp-dialog-outline,
+      1px solid var(--md-sys-color-outline-variant)
+    );
     border: 0;
     border-radius: var(--md-sys-shape-corner-extra-large);
     padding: var(--md-comp-dialog-padding);
@@ -59,11 +67,11 @@ export const overlayStyles = css`
     }
     25% {
       translate: 0 calc(-1 * var(--bb-bob-distance, 2px));
-      rotate: -0.15deg;
+      rotate: calc(-1 * var(--bb-bob-rotate, 0.15deg));
     }
     75% {
       translate: 0 calc(var(--bb-bob-distance, 2px) / 2);
-      rotate: 0.15deg;
+      rotate: var(--bb-bob-rotate, 0.15deg);
     }
   }
   @keyframes overlay-in {
@@ -122,7 +130,7 @@ export const overlayStyles = css`
   }
   dialog::backdrop {
     background: var(--md-sys-color-scrim);
-    opacity: 0.32;
+    opacity: var(--md-comp-dialog-scrim-opacity, 0.32);
   }
   header {
     font: var(--md-sys-typescale-headline-small-font);
@@ -320,7 +328,10 @@ export const overlayStyles = css`
     min-block-size: var(--md-comp-drawer-item-height, 56px);
     padding-inline: var(--md-comp-drawer-item-padding-inline, 16px);
     border: 0;
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-navigation-drawer-item-shape,
+      var(--md-sys-shape-corner-full)
+    );
     background: transparent;
     color: var(--md-sys-color-on-surface-variant);
     font: var(--md-sys-typescale-label-large-font);
@@ -406,7 +417,10 @@ export const overlayStyles = css`
     padding: 0 var(--md-comp-snackbar-action-padding-inline, 12px);
     min-block-size: var(--md-comp-snackbar-action-height, 40px);
     border: 0;
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-snackbar-action-shape,
+      var(--md-sys-shape-corner-full)
+    );
     background: transparent;
     cursor: pointer;
   }
@@ -463,7 +477,10 @@ export const overlayStyles = css`
     border: 0;
     min-block-size: var(--md-comp-tooltip-action-height, 40px);
     padding: 0 var(--md-comp-tooltip-action-padding-inline, 12px);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-tooltip-action-shape,
+      var(--md-sys-shape-corner-full)
+    );
     cursor: pointer;
   }
   .fab-menu {
@@ -517,7 +534,10 @@ export const overlayStyles = css`
     display: inline-flex;
     gap: var(--md-comp-action-gap);
     align-items: center;
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-fab-menu-item-shape,
+      var(--md-sys-shape-corner-full)
+    );
     background-color: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
   }
@@ -537,28 +557,52 @@ export const overlayStyles = css`
     gap: var(--md-comp-split-gap);
   }
   :host([split]) bolle-button {
-    --bolle-button-corner-start-start: var(--md-sys-shape-corner-full);
+    --bolle-button-corner-start-start: var(
+      --bolle-split-button-shape,
+      var(--md-sys-shape-corner-full)
+    );
     --bolle-button-corner-start-end: var(--md-sys-shape-corner-extra-small);
     --bolle-button-corner-end-end: var(--md-sys-shape-corner-extra-small);
-    --bolle-button-corner-end-start: var(--md-sys-shape-corner-full);
+    --bolle-button-corner-end-start: var(
+      --bolle-split-button-shape,
+      var(--md-sys-shape-corner-full)
+    );
   }
   :host([split]) bolle-icon-button {
     --bolle-button-corner-start-start: var(--md-sys-shape-corner-extra-small);
-    --bolle-button-corner-start-end: var(--md-sys-shape-corner-full);
-    --bolle-button-corner-end-end: var(--md-sys-shape-corner-full);
+    --bolle-button-corner-start-end: var(
+      --bolle-split-button-shape,
+      var(--md-sys-shape-corner-full)
+    );
+    --bolle-button-corner-end-end: var(
+      --bolle-split-button-shape,
+      var(--md-sys-shape-corner-full)
+    );
     --bolle-button-corner-end-start: var(--md-sys-shape-corner-extra-small);
   }
   :host([split]:dir(rtl)) bolle-button {
     --bolle-button-corner-start-start: var(--md-sys-shape-corner-extra-small);
-    --bolle-button-corner-start-end: var(--md-sys-shape-corner-full);
-    --bolle-button-corner-end-end: var(--md-sys-shape-corner-full);
+    --bolle-button-corner-start-end: var(
+      --bolle-split-button-shape,
+      var(--md-sys-shape-corner-full)
+    );
+    --bolle-button-corner-end-end: var(
+      --bolle-split-button-shape,
+      var(--md-sys-shape-corner-full)
+    );
     --bolle-button-corner-end-start: var(--md-sys-shape-corner-extra-small);
   }
   :host([split]:dir(rtl)) bolle-icon-button {
-    --bolle-button-corner-start-start: var(--md-sys-shape-corner-full);
+    --bolle-button-corner-start-start: var(
+      --bolle-split-button-shape,
+      var(--md-sys-shape-corner-full)
+    );
     --bolle-button-corner-start-end: var(--md-sys-shape-corner-extra-small);
     --bolle-button-corner-end-end: var(--md-sys-shape-corner-extra-small);
-    --bolle-button-corner-end-start: var(--md-sys-shape-corner-full);
+    --bolle-button-corner-end-start: var(
+      --bolle-split-button-shape,
+      var(--md-sys-shape-corner-full)
+    );
   }
   nav a {
     font: var(--md-sys-typescale-label-large-font);

@@ -113,10 +113,11 @@ export const feedbackStyles = css`
   .linear.indeterminate .linear-value {
     animation: linear-slide 1.8s var(--md-sys-motion-easing-standard) infinite;
   }
-  .indeterminate {
+  /* Only the circular indicator spins: the linear one slides its bar. */
+  .circle.indeterminate {
     animation: rotate 1.4s linear infinite;
   }
-  .indeterminate .value {
+  .circle.indeterminate .value {
     animation: dash 1.4s ease-in-out infinite;
   }
   @keyframes linear-slide {
@@ -208,8 +209,8 @@ export const feedbackStyles = css`
   }
   @media (prefers-reduced-motion: reduce) {
     .linear-value,
-    .indeterminate,
-    .indeterminate .value,
+    .circle.indeterminate,
+    .circle.indeterminate .value,
     .morph-shape,
     .bubbles span {
       animation: none;

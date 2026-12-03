@@ -62,7 +62,8 @@ export const sliderStyles = css`
   /* Keyboard focus: outline on A, B, C; film halo on the thumb for D and E, never while dragging. */
   .slider:not(.membrane):has(input:focus-visible),
   .steps:has(:focus-visible) {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 6px;
     border-radius: var(--md-sys-shape-corner-full);
   }

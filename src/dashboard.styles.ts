@@ -82,7 +82,8 @@ export const dashboardStyles = css`
     opacity: 1;
   }
   .tile-grip:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: -2px;
     opacity: 1;
   }
@@ -92,7 +93,7 @@ export const dashboardStyles = css`
     inline-size: var(--md-comp-dashboard-icon-size, 32px);
     block-size: var(--md-comp-dashboard-icon-size, 32px);
     flex: none;
-    border-radius: 12px 12px 12px 4px;
+    border-radius: var(--bb-dashboard-icon-radius, 12px 12px 12px 4px);
     background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface-variant);
   }
@@ -220,7 +221,7 @@ export const dashboardStyles = css`
     max-inline-size: min(300px, 80vw);
     margin: 6px 0 0;
     padding: 4px 10px;
-    border-radius: 10px;
+    border-radius: var(--bb-dashboard-note-radius, 10px);
     background: var(--md-sys-color-inverse-surface);
     color: var(--md-sys-color-inverse-on-surface);
     font: var(--md-sys-typescale-label-small-font);

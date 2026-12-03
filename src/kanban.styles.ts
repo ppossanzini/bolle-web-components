@@ -133,7 +133,7 @@ export const kanbanStyles = css`
   .count {
     padding: 1px 8px;
     white-space: nowrap;
-    border-radius: 10px;
+    border-radius: var(--bb-kanban-count-radius, 10px);
     background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface-variant);
     font: var(--md-sys-typescale-label-small-font);
@@ -236,7 +236,8 @@ export const kanbanStyles = css`
   }
   .grip:focus-visible {
     opacity: 1;
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 1px;
   }
   .card:hover .grip,
@@ -303,7 +304,7 @@ export const kanbanStyles = css`
     max-inline-size: min(300px, 80vw);
     margin: 6px 0 0;
     padding: 4px 10px;
-    border-radius: 10px;
+    border-radius: var(--bb-kanban-note-radius, 10px);
     background: var(--md-sys-color-inverse-surface);
     color: var(--md-sys-color-inverse-on-surface);
     font: var(--md-sys-typescale-label-small-font);

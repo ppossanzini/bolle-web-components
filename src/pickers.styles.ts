@@ -11,7 +11,8 @@ export const pickerStyles = css`
     padding-inline-end: var(--md-comp-picker-trigger-inset, 4px);
   }
   .picker-field:focus-within {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: -2px;
   }
   :host([variant="outlined"]) .picker-field {
@@ -65,7 +66,10 @@ export const pickerStyles = css`
     min-block-size: var(--md-comp-action-target);
     min-inline-size: var(--md-comp-action-target);
     border: 0;
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-picker-trigger-shape,
+      var(--md-sys-shape-corner-full)
+    );
     background: transparent;
     color: var(--md-sys-color-primary);
     cursor: pointer;
@@ -75,7 +79,8 @@ export const pickerStyles = css`
     block-size: var(--md-comp-picker-trigger-icon-size, 24px);
   }
   .picker-trigger:focus-visible {
-    outline: 3px solid var(--md-sys-color-secondary);
+    outline: var(--bb-focus-width, 3px) solid
+      var(--bb-focus-color, var(--md-sys-color-secondary));
     outline-offset: 2px;
   }
   .picker-trigger:disabled {
@@ -87,7 +92,15 @@ export const pickerStyles = css`
     border: 0;
     border-radius: var(--md-sys-shape-corner-extra-large);
     padding: var(--md-comp-dialog-padding);
-    background: var(--md-sys-color-surface-container-high);
+    /* Modal surfaces take the most contrasting container, never a mid grey. */
+    background: var(
+      --md-comp-dialog-container-color,
+      var(--md-sys-color-surface-container-lowest)
+    );
+    outline: var(
+      --md-comp-dialog-outline,
+      1px solid var(--md-sys-color-outline-variant)
+    );
     color: var(--md-sys-color-on-surface);
     max-inline-size: calc(100vw - var(--md-comp-picker-viewport-margin, 16px));
     max-block-size: calc(100dvh - var(--md-comp-picker-viewport-margin, 16px));
@@ -103,7 +116,7 @@ export const pickerStyles = css`
   }
   dialog::backdrop {
     background: var(--md-sys-color-scrim);
-    opacity: 0.32;
+    opacity: var(--md-comp-dialog-scrim-opacity, 0.32);
   }
   .calendar {
     inline-size: var(--md-comp-date-picker-width);
@@ -256,7 +269,8 @@ export const pickerStyles = css`
     );
   }
   .dial button:focus-visible {
-    outline: 2px solid var(--md-sys-color-secondary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-secondary));
     outline-offset: 2px;
   }
   .dial button[aria-selected="true"] {

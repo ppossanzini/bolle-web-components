@@ -56,7 +56,10 @@ export const navigationStyles = css`
     place-items: center;
     inline-size: var(--md-comp-navigation-indicator-width);
     block-size: var(--md-comp-navigation-indicator-height, 32px);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-navigation-indicator-shape,
+      var(--md-sys-shape-corner-full)
+    );
     font-size: var(--md-comp-navigation-icon-size, 24px);
     line-height: 1;
   }
@@ -126,7 +129,10 @@ export const navigationStyles = css`
     block-size: var(--md-comp-navigation-rail-item-height);
     padding-inline: var(--md-comp-navigation-rail-item-leading-space)
       var(--md-comp-navigation-rail-item-trailing-space);
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: var(
+      --bolle-navigation-indicator-shape,
+      var(--md-sys-shape-corner-full)
+    );
   }
   :host([rail][expanded]) .indicator {
     background: transparent;

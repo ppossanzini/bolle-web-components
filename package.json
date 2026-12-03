@@ -1,6 +1,6 @@
 {
   "name": "bolle-web-components",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "A material based web component library",
   "license": "Apache-2.0",
   "type": "module",
@@ -22,9 +22,14 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/bolle.js"
     },
+    "./colors": {
+      "types": "./dist/colors.d.ts",
+      "import": "./dist/colors.js"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./typography.css": "./dist/typography.css",
-    "./design-system.json": "./dist/design-system.json"
+    "./design-system.json": "./dist/design-system.json",
+    "./gel.css": "./dist/gel.css"
   },
   "scripts": {
     "dev": "npm run typography && vite --host 127.0.0.1",
@@ -38,13 +43,16 @@
     "format": "prettier --write src demo index.html package.json tsconfig.json vite.config.ts",
     "i18n:check": "node scripts/i18n-keys.mjs",
     "guides": "node scripts/framework-guides.mjs",
-    "guides:check": "node scripts/framework-guides.mjs --check"
+    "guides:check": "node scripts/framework-guides.mjs --check",
+    "gel": "rolldown scripts/gel.mjs --platform node --format esm -o node_modules/.cache/gel.mjs && node node_modules/.cache/gel.mjs"
   },
   "dependencies": {
     "@fontsource/figtree": "5.3.0",
     "@fontsource/fredoka": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/lora": "5.3.0",
     "@fontsource/roboto": "5.3.0",
+    "@fontsource/titillium-web": "5.3.0",
     "@material/material-color-utilities": "^0.4.0",
     "@tabler/icons": "^3.52.0",
     "@tabler/icons-webfont": "^3.52.0",

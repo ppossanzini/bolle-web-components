@@ -43,7 +43,7 @@ export const breadcrumbStyles = css`
     padding: 4px 8px;
     border-radius: var(--md-sys-shape-corner-small, 8px);
     color: inherit;
-    text-decoration: none;
+    text-decoration: var(--bb-link-decoration, none);
     overflow: hidden;
   }
   /* The label is its own box: ellipsis applies to a block, not to a flex item's text. */
@@ -67,7 +67,8 @@ export const breadcrumbStyles = css`
     color: var(--md-sys-color-on-surface);
   }
   a:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 1px;
   }
   .current {
@@ -101,7 +102,10 @@ export const breadcrumbStyles = css`
     block-size: 32px;
     padding: 0 4px;
     border: 0;
-    border-radius: var(--md-sys-shape-corner-full, 9999px);
+    border-radius: var(
+      --bolle-breadcrumb-ellipsis-shape,
+      var(--md-sys-shape-corner-full, 9999px)
+    );
     background: transparent;
     color: inherit;
     font: inherit;
@@ -112,7 +116,8 @@ export const breadcrumbStyles = css`
     background: color-mix(in srgb, currentColor 8%, transparent);
   }
   .ellipsis:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
+    outline: var(--bb-focus-width, 2px) solid
+      var(--bb-focus-color, var(--md-sys-color-primary));
     outline-offset: 1px;
   }
 `;

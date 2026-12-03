@@ -3,9 +3,9 @@ import { defineConfig } from "vite";
 export default defineConfig({
   build: {
     lib: {
-      entry: "src/index.ts",
+      entry: { bolle: "src/index.ts", colors: "src/colors.ts" },
       formats: ["es"],
-      fileName: "bolle",
+      fileName: (_format, name) => `${name}.js`,
     },
   },
 });

@@ -35,6 +35,7 @@ import {
   type SupportInfo,
 } from "./reference.js";
 import "./docs-color.js";
+import "./docs-palette.js";
 import "./docs-select.js";
 import { renderStateMatrix } from "./states.js";
 import {
@@ -86,6 +87,9 @@ import {
   SHAPE_TOKENS,
   DEFAULT_THEME_PRESET,
   THEME_PRESETS,
+  GEL_PRESET_ID,
+  applyVariant,
+  gelColors,
   DENSITY_PRESETS,
   densityPreset,
   type Density,
@@ -719,12 +723,18 @@ const ANATOMY_GUIDES: Record<string, AnatomyGuide> = {
       },
     ],
     parts: [
-      { name: "canvas", purpose: "Area di lavoro con la griglia, la vista e lo zoom." },
+      {
+        name: "canvas",
+        purpose: "Area di lavoro con la griglia, la vista e lo zoom.",
+      },
       { name: "node", purpose: "Riquadro di un nodo." },
       { name: "port", purpose: "Punto di collegamento di un nodo." },
       { name: "edge", purpose: "Collegamento fra due porte." },
       { name: "palette", purpose: "Tavolozza dei tipi di nodo." },
-      { name: "toolbar", purpose: "Barra dei comandi: annulla, zoom, adatta, disponi." },
+      {
+        name: "toolbar",
+        purpose: "Barra dei comandi: annulla, zoom, adatta, disponi.",
+      },
       { name: "minimap", purpose: "Mappa del grafo." },
     ],
     example: `<bolle-dag label="Flusso dati vendite" style="block-size: 480px">
@@ -1994,14 +2004,18 @@ export class DocsApp extends LitElement {
   }
 
   private generateHct = () => {
-    const colors = hctScheme(this.tokenSet.colors.primary, this.activeTheme, {
-      contrast: this.contrast,
-      keepSeed: this.keepSeed,
-      algorithm: this.algorithm,
-      surfaces: this.surfaces,
-      pins: this.pins[this.activeTheme],
-      previous: this.tokenSet.colors,
-    });
+    // Gel keeps the .italia palettes: only the contrast level changes the scheme.
+    const colors =
+      this.presetId === GEL_PRESET_ID
+        ? gelColors(this.activeTheme, this.contrast)
+        : hctScheme(this.tokenSet.colors.primary, this.activeTheme, {
+            contrast: this.contrast,
+            keepSeed: this.keepSeed,
+            algorithm: this.algorithm,
+            surfaces: this.surfaces,
+            pins: this.pins[this.activeTheme],
+            previous: this.tokenSet.colors,
+          });
     this.previousColors = { ...this.tokenSet.colors };
     this.updateTokens((set) => ({ ...set, colors }));
   };
@@ -2084,6 +2098,7 @@ export class DocsApp extends LitElement {
     if (this.isTokens) this.previousColors = { ...this.tokenSet.colors };
     this.clearPins();
     this.presetId = id;
+    applyVariant(id);
     this.palettes = {
       light: presetTokenSet("light", id),
       dark: presetTokenSet("dark", id),
@@ -2746,8 +2761,33 @@ export class DocsApp extends LitElement {
         )}
       </p>
       ${this.renderPins()} ${this.renderContrastChecks(this.tokenSet.colors)}
+      <h3 class="aside-group">${l("Palette nominate")}</h3>
+      <docs-palette
+        actions
+        .current=${this.tokenSet.colors.primary}
+        @palette-pick=${this.onPalettePick}
+      ></docs-palette>
     </div>`;
   }
+
+  /** A named colour becomes the seed of the scheme, or the exact primary. */
+  private onPalettePick = (event: Event) => {
+    const { hex, code, action } = (
+      event as CustomEvent<{ hex: string; code: string; action: string }>
+    ).detail;
+    // Gel keeps the .italia palettes: a chosen seed leaves it for the default preset.
+    if (this.presetId === GEL_PRESET_ID) {
+      this.presetId = DEFAULT_THEME_PRESET.id;
+      applyVariant(this.presetId);
+    }
+    this.keepSeed = action === "primary";
+    this.updateTokens((set) => ({
+      ...set,
+      colors: { ...set.colors, primary: hex },
+    }));
+    this.generateHct();
+    this.notify(l("Tema generato da {code}", { code }));
+  };
 
   /** Roles the reader fixed, each removable; the generator rebuilds their family around them. */
   private renderPins(): TemplateResult {
@@ -2937,6 +2977,16 @@ export class DocsApp extends LitElement {
           },
         )}
       </p>
+      ${
+        this.presetId === GEL_PRESET_ID && this.density === "compact"
+          ? html`<p class="hct-hint" role="status">
+              ${ti("alert-triangle")}
+              ${l(
+                "Con Gel la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.",
+              )}
+            </p>`
+          : ""
+      }
       <h3 class="aside-group">${l("Tipografia")}</h3>
       <div class="config-field">
         <span class="config-label">${l("Font titoli")}</span>

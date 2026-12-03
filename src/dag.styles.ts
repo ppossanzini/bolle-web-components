@@ -115,7 +115,8 @@ export const dagStyles = css`
     background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
   }
   .kind:focus-visible {
-    outline: 3px solid var(--md-sys-color-secondary);
+    outline: var(--bb-focus-width, 3px) solid
+      var(--bb-focus-color, var(--md-sys-color-secondary));
     outline-offset: -3px;
   }
   .kind:disabled {
@@ -129,7 +130,7 @@ export const dagStyles = css`
     inline-size: 36px;
     block-size: 36px;
     flex: none;
-    border-radius: 13px 13px 13px 4px;
+    border-radius: var(--bb-dag-icon-radius, 13px 13px 13px 4px);
     background: var(--md-sys-color-secondary-container);
     color: var(--md-sys-color-on-secondary-container);
   }
@@ -208,7 +209,8 @@ export const dagStyles = css`
     cursor: crosshair;
   }
   .canvas:focus-visible {
-    outline: 3px solid var(--md-sys-color-secondary);
+    outline: var(--bb-focus-width, 3px) solid
+      var(--bb-focus-color, var(--md-sys-color-secondary));
     outline-offset: -3px;
   }
   .world {
@@ -283,7 +285,7 @@ export const dagStyles = css`
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    border-radius: 18px 18px 18px 6px;
+    border-radius: var(--bb-dag-node-radius, 18px 18px 18px 6px);
     background: var(--md-sys-color-surface-container-lowest);
     box-shadow:
       inset 0 0 0 1px var(--md-sys-color-outline-variant),
@@ -583,7 +585,8 @@ export const dagStyles = css`
     background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
   }
   .zoom:focus-visible {
-    outline: 3px solid var(--md-sys-color-secondary);
+    outline: var(--bb-focus-width, 3px) solid
+      var(--bb-focus-color, var(--md-sys-color-secondary));
     outline-offset: 2px;
   }
   .minimap {
@@ -674,7 +677,7 @@ export const dagStyles = css`
     inline-size: 200px;
     padding: 10px 12px;
     translate: -50% -50%;
-    border-radius: 18px 18px 18px 6px;
+    border-radius: var(--bb-dag-node-radius, 18px 18px 18px 6px);
     background: var(--md-sys-color-surface-container-lowest);
     box-shadow:
       inset 0 0 0 1px var(--md-sys-color-outline-variant),
@@ -721,7 +724,7 @@ export const dagStyles = css`
     position: absolute;
     inline-size: 200px;
     block-size: 56px;
-    border-radius: 18px 18px 18px 6px;
+    border-radius: var(--bb-dag-node-radius, 18px 18px 18px 6px);
     background: var(--md-sys-color-surface-container-high);
     inset-inline-start: calc(8% + (var(--i) * 15%));
     inset-block-start: calc(18% + mod(var(--i), 3) * 22%);

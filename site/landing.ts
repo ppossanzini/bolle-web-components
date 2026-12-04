@@ -1,7 +1,7 @@
 import { html, type TemplateResult } from "lit";
 import type { BolleItem } from "../src/index.js";
 import { ti } from "../demo/icons.js";
-import { THEME_PRESETS, themePreset } from "./tokens.js";
+import { THEME_PRESETS, VETRO_PRESET_ID, themePreset } from "./tokens.js";
 import { l, m, routeHref } from "./i18n.js";
 
 export interface LandingContext {
@@ -15,7 +15,11 @@ export interface LandingContext {
 const INSTALL = "npm install bolle-web-components";
 export const REPO_URL = "https://github.com/ppossanzini/bolle-web-components";
 export const NPM_URL = "https://www.npmjs.com/package/bolle-web-components";
-const SEEDS = THEME_PRESETS.slice(0, 4);
+// The four identity seeds, then Vetro: the same components with the .italia look.
+const SEEDS = [
+  ...THEME_PRESETS.slice(0, 4),
+  ...THEME_PRESETS.filter((preset) => preset.id === VETRO_PRESET_ID),
+];
 
 /** The tailed bolle mark; `small` drops the film, as the identity requires below 24px. */
 export const bolleMark = (size: number, label = "") =>
@@ -228,6 +232,10 @@ export function renderLanding(ctx: LandingContext): TemplateResult {
             @change=${(event: Event) =>
               ctx.applyPreset((event as CustomEvent<{ value: string }>).detail.value)}
           ></bolle-segmented-buttons>
+          <p>
+            ${l("Il seme può arrivare anche da una palette con nome: i colori CSS, Design System .italia o la palette del tuo marchio, importata come JSON o CSV.")}
+            <a class="landing-link" href=${routeHref("tokens")}>${l("Apri i design token")}</a>
+          </p>
         </div>
         <bolle-card variant="elevated" class="landing-theme-card" label=${l("Tema {name}", { name: l(preset.label) })}>
           <div class="landing-theme-head">
@@ -260,6 +268,7 @@ export function renderLanding(ctx: LandingContext): TemplateResult {
           <li><strong>${l("Accessibile per costruzione")}</strong> · ${l("contrasti dei ruoli tonali M3, focus sempre visibile.")}</li>
           <li><strong>${l("Movimento rispettoso")}</strong> · ${l("prefers-reduced-motion spegne dondolio e scoppio.")}</li>
           <li><strong>${l("Leggera quando serve")}</strong> · ${l("sfocature e trasparenze si disattivano su dispositivi lenti.")}</li>
+          <li><strong>${l("Vetro per la pubblica amministrazione")}</strong> · ${l("con data-variant=\"vetro\" i componenti prendono l'aspetto di Design System .italia, angoli squadrati e regole di accessibilità più rigide.")}</li>
         </ul>
         <div class="landing-install-row">
           <button

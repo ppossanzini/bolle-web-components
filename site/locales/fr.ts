@@ -408,9 +408,9 @@ const messages: Record<string, string> = {
   "Gonfia un tema da un solo colore.":
     "Gonfle un thème à partir d'une seule couleur.",
   "Gradiente conico completo": "Dégradé conique complet",
-  "Gel · .italia": "Gel · .italia",
-  "Con Gel la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.":
-    "Avec Gel, la densité compacte ramène les cibles à 36px, sous les 44px du critère WCAG 2.5.5 (AAA) : évaluez si le service peut l'accepter.",
+  "Vetro · .italia": "Vetro · .italia",
+  "Con Vetro la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.":
+    "Avec Vetro, la densité compacte ramène les cibles à 36px, sous les 44px du critère WCAG 2.5.5 (AAA) : évaluez si le service peut l'accepter.",
   "Bolle non include dati Pantone, che sono proprietari: importa la palette di cui hai la licenza come JSON o CSV con codice, nome ed esadecimale.":
     "Bolle n'inclut aucune donnée Pantone, qui est propriétaire : importez la palette dont vous avez la licence en JSON ou CSV avec code, nom et hexadécimal.",
   "Cerca per codice o nome":
@@ -437,6 +437,14 @@ const messages: Record<string, string> = {
     "Thème généré à partir de {code}",
   "Usa come seme":
     "Utiliser comme graine",
+  "Il seme può arrivare anche da una palette con nome: i colori CSS, Design System .italia o la palette del tuo marchio, importata come JSON o CSV.":
+    "La graine peut aussi venir d'une palette nommée : les couleurs CSS, Design System .italia ou la palette de votre marque, importée en JSON ou CSV.",
+  "Apri i design token":
+    "Ouvrir les design tokens",
+  "Vetro per la pubblica amministrazione":
+    "Vetro pour l'administration publique",
+  "con data-variant=\"vetro\" i componenti prendono l'aspetto di Design System .italia, angoli squadrati e regole di accessibilità più rigide.":
+    "avec data-variant=\"vetro\", les composants prennent l'aspect de Design System .italia, des angles carrés et des règles d'accessibilité plus strictes.",
   "Grafite": "Graphite",
   "Grassetto": "Gras",
   "Gruppo con selezione singola o multipla, navigazione da tastiera e geometria connessa.":
@@ -851,7 +859,7 @@ const messages: Record<string, string> = {
   "Verifica la resa da destra a sinistra con il pulsante {rtl} nella barra in alto.":
     "Vérifiez le rendu de droite à gauche avec le bouton {rtl} dans la barre du haut.",
   "Verticale": "Vertical",
-  "Vetro": "Verre",
+  "Trasparenza": "Transparence",
   "Viola": "Violet",
   "Vista": "Vue",
   "Volume": "Volume",

@@ -17,7 +17,7 @@ import {
   hexFromArgb,
 } from "@material/material-color-utilities";
 
-export { GEL_ITALIA, gelContrast, gelScheme } from "./gel-scheme.js";
+export { VETRO_ITALIA, vetroContrast, vetroScheme } from "./vetro-scheme.js";
 
 /** Material colour roles written by tokens.css, without the `--md-sys-color-` prefix. */
 export const BOLLE_COLOR_ROLES = [

@@ -606,7 +606,7 @@
   --bb-bob-rotate: 0.15deg;
   --bb-inflate-scale: 0.6;
   --bb-pop-scale: 1.05;
-  /* Accessibility switches; the Gel variant (gel.css) tightens them. Focus width and
+  /* Accessibility switches; the Vetro variant (vetro.css) tightens them. Focus width and
      colour stay unset here so each control keeps its own fallback:
      --bb-focus-width, --bb-focus-color. */
   --bb-user-select: none;

@@ -29,7 +29,7 @@
     "./tokens.css": "./dist/tokens.css",
     "./typography.css": "./dist/typography.css",
     "./design-system.json": "./dist/design-system.json",
-    "./gel.css": "./dist/gel.css"
+    "./vetro.css": "./dist/vetro.css"
   },
   "scripts": {
     "dev": "npm run typography && vite --host 127.0.0.1",
@@ -44,7 +44,7 @@
     "i18n:check": "node scripts/i18n-keys.mjs",
     "guides": "node scripts/framework-guides.mjs",
     "guides:check": "node scripts/framework-guides.mjs --check",
-    "gel": "rolldown scripts/gel.mjs --platform node --format esm -o node_modules/.cache/gel.mjs && node node_modules/.cache/gel.mjs"
+    "vetro": "rolldown scripts/vetro.mjs --platform node --format esm -o node_modules/.cache/vetro.mjs && node node_modules/.cache/vetro.mjs"
   },
   "dependencies": {
     "@fontsource/figtree": "5.3.0",

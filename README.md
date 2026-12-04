@@ -369,34 +369,34 @@ indicator, dialog container transform, carousel item morph, extended FAB
 collapse on scroll and icon delivery through Material Symbols (the demo uses
 inline Tabler SVG).
 
-## Gel variant
+## Vetro variant
 
-Gel is an opt-in variant for public-administration services. It applies the Design
+Vetro is an opt-in variant for public-administration services. It applies the Design
 System .italia look and a stricter accessibility profile on top of `tokens.css`.
 It is not an official .italia or AgID package and carries no conformance claim.
 
 ```html
-<html data-variant="gel">
+<html data-variant="vetro">
   <link rel="stylesheet" href="bolle-web-components/tokens.css" />
   <link rel="stylesheet" href="bolle-web-components/typography.css" />
-  <link rel="stylesheet" href="bolle-web-components/gel.css" />
+  <link rel="stylesheet" href="bolle-web-components/vetro.css" />
 </html>
 ```
 
-| Area | Gel |
+| Area | Vetro |
 | --- | --- |
-| Colour | .italia primary `#0066CC`, error `#CC334D`, success `#008055` and text `#262626` on the M3 roles; warning `#CC7A00` does not reach 4.5:1 and uses a darker tone of its palette. Dark theme, medium and high contrast are derived from the same palettes (Gel extension). |
-| Type | Titillium Web for display, brand and plain text; Lora available as `--gel-typeface-serif`. Fonts served locally (OFL). |
+| Colour | .italia primary `#0066CC`, error `#CC334D`, success `#008055` and text `#262626` on the M3 roles; warning `#CC7A00` does not reach 4.5:1 and uses a darker tone of its palette. Dark theme, medium and high contrast are derived from the same palettes (Vetro extension). |
+| Type | Titillium Web for display, brand and plain text; Lora available as `--vetro-typeface-serif`. Fonts served locally (OFL). |
 | Shape | 4px corners (`radius.smooth`), no tail. Buttons, segmented and split buttons, search, navigation indicators, menus, snackbar and tooltip actions, toolbar, picker trigger and pagination use their `--bolle-<component>-shape` token; switches stay pills, circles and tracks keep `corner-full`. |
-| Decoration | Film, reflection and glass off; neutral shadows (Gel extension). |
+| Decoration | Film, reflection and glass off; neutral shadows (Vetro extension). |
 | Motion | No squish, wobble, inflate, pop or bob, whatever the system setting. |
 | Focus | Solid 3px outline in the primary role. |
 | Text | Text inside components can be selected (`--bb-user-select: text`); links are underlined. |
 
 `data-theme`, `data-contrast` and `data-density` combine with `data-variant`. The
 compact density is allowed but brings targets to 36px, below WCAG 2.5.5 (AAA).
-`npm run gel` regenerates `public/gel.css` from `src/gel-scheme.ts`. The
-documentation site offers Gel in the colour scheme selector.
+`npm run vetro` regenerates `public/vetro.css` from `src/vetro-scheme.ts`. The
+documentation site offers Vetro in the colour scheme selector.
 
 ## Colour generation
 
@@ -432,7 +432,7 @@ const roles = bolleScheme("#0E7C86", { keepSeed: true });
 | `surfaces` | `"tinted"` | `"tinted"`, `"soft"` or `"white"` neutrals |
 
 `success` and `warning` keep a fixed hue whatever the seed. The module also
-exports `gelScheme`, the Gel roles.
+exports `vetroScheme`, the Vetro roles.
 
 ### Named palettes
 

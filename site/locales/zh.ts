@@ -393,9 +393,9 @@ const messages: Record<string, string> = {
   "Giorno": "日",
   "Gonfia un tema da un solo colore.": "用一种颜色吹出整套主题。",
   "Gradiente conico completo": "完整锥形渐变",
-  "Gel · .italia": "Gel · .italia",
-  "Con Gel la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.":
-    "在 Gel 中，紧凑密度会把目标尺寸降到 36px，低于 WCAG 2.5.5（AAA）要求的 44px：请评估服务能否接受。",
+  "Vetro · .italia": "Vetro · .italia",
+  "Con Vetro la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.":
+    "在 Vetro 中，紧凑密度会把目标尺寸降到 36px，低于 WCAG 2.5.5（AAA）要求的 44px：请评估服务能否接受。",
   "Bolle non include dati Pantone, che sono proprietari: importa la palette di cui hai la licenza come JSON o CSV con codice, nome ed esadecimale.":
     "Bolle 不包含 Pantone 数据，因为它是专有的：请以 JSON 或 CSV（含代码、名称和十六进制值）导入你已获授权的色板。",
   "Cerca per codice o nome":
@@ -422,6 +422,14 @@ const messages: Record<string, string> = {
     "已根据 {code} 生成主题",
   "Usa come seme":
     "用作种子",
+  "Il seme può arrivare anche da una palette con nome: i colori CSS, Design System .italia o la palette del tuo marchio, importata come JSON o CSV.":
+    "种子颜色也可以来自命名色板：CSS 颜色、Design System .italia，或以 JSON 或 CSV 导入的品牌色板。",
+  "Apri i design token":
+    "打开设计令牌",
+  "Vetro per la pubblica amministrazione":
+    "面向公共管理的 Vetro",
+  "con data-variant=\"vetro\" i componenti prendono l'aspetto di Design System .italia, angoli squadrati e regole di accessibilità più rigide.":
+    "使用 data-variant=\"vetro\"，组件采用 Design System .italia 的外观、方正的圆角和更严格的无障碍规则。",
   "Grafite": "石墨",
   "Grassetto": "粗体",
   "Gruppo con selezione singola o multipla, navigazione da tastiera e geometria connessa.":
@@ -821,7 +829,7 @@ const messages: Record<string, string> = {
   "Verifica la resa da destra a sinistra con il pulsante {rtl} nella barra in alto.":
     "使用顶部栏中的 {rtl} 按钮检查从右到左的显示效果。",
   "Verticale": "垂直",
-  "Vetro": "玻璃",
+  "Trasparenza": "透明",
   "Viola": "紫罗兰",
   "Vista": "视图",
   "Volume": "音量",

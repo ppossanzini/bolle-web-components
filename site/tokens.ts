@@ -17,7 +17,7 @@ import {
 } from "@material/material-color-utilities";
 import { l, m } from "./i18n.js";
 import { applyPins, familyRoles, readableTone } from "./token-pins.js";
-import { GEL_ITALIA, gelScheme } from "../src/gel-scheme.js";
+import { VETRO_ITALIA, vetroScheme } from "../src/vetro-scheme.js";
 
 export { contrastRatio } from "./color-math.js";
 
@@ -818,40 +818,40 @@ export const THEME_PRESETS: ThemePreset[] = [
   { id: "oceano", label: m("Oceano"), seed: "#00639b" },
   { id: "ambra", label: m("Ambra"), seed: "#7a5900" },
   { id: "grafite", label: m("Grafite"), seed: "#5a6068" },
-  { id: "gel", label: m("Gel · .italia"), seed: GEL_ITALIA.primary },
+  { id: "vetro", label: m("Vetro · .italia"), seed: VETRO_ITALIA.primary },
 ];
 
-/** Preset that switches the Gel variant of gel.css on instead of deriving from a seed. */
-export const GEL_PRESET_ID = "gel";
+/** Preset that switches the Vetro variant of vetro.css on instead of deriving from a seed. */
+export const VETRO_PRESET_ID = "vetro";
 
 export const DEFAULT_THEME_PRESET = THEME_PRESETS[0];
 
 export const themePreset = (id: string): ThemePreset =>
   THEME_PRESETS.find((preset) => preset.id === id) ?? DEFAULT_THEME_PRESET;
 
-/** Sets or removes `data-variant="gel"` on the root to follow the chosen preset. */
+/** Sets or removes `data-variant="vetro"` on the root to follow the chosen preset. */
 export function applyVariant(presetId: string): void {
   const root = document.documentElement;
-  if (presetId === GEL_PRESET_ID) root.dataset.variant = "gel";
+  if (presetId === VETRO_PRESET_ID) root.dataset.variant = "vetro";
   else delete root.dataset.variant;
 }
 
-const GEL_ROLES = COLOR_ROLES.filter((role) => !role.prefix).map(
+const VETRO_ROLES = COLOR_ROLES.filter((role) => !role.prefix).map(
   (role) => role.token,
 );
 
-/** Gel colour roles for the site editor: the same scheme gel.css is generated from. */
-export const gelColors = (theme: ThemeName, contrast = 0) =>
-  gelScheme(GEL_ROLES, theme === "dark", contrast);
+/** Vetro colour roles for the site editor: the same scheme vetro.css is generated from. */
+export const vetroColors = (theme: ThemeName, contrast = 0) =>
+  vetroScheme(VETRO_ROLES, theme === "dark", contrast);
 
 export const presetTokenSet = (
   theme: ThemeName,
   presetId: string = DEFAULT_THEME_PRESET.id,
   pins: Record<string, string> = {},
 ): TokenSet =>
-  presetId === GEL_PRESET_ID
+  presetId === VETRO_PRESET_ID
     ? {
-        colors: gelColors(theme),
+        colors: vetroColors(theme),
         shapes: Object.fromEntries(
           SHAPE_TOKENS.map((shape) => [
             shape.token,

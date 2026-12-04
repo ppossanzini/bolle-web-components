@@ -13,8 +13,8 @@
   --site-panel-shape: 32px 32px 32px 8px;
 }
 
-/* Gel preview: the documentation chrome takes the same 4px corners as the components. */
-html[data-variant="gel"] {
+/* Vetro preview: the documentation chrome takes the same 4px corners as the components. */
+html[data-variant="vetro"] {
   --site-shape: 4px;
   --site-card-shape: 4px;
   --site-panel-shape: 4px;

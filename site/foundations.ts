@@ -106,7 +106,7 @@ export const FOUNDATION_SECTIONS: [string, string][] = [
   ["fd-pellicola", m("Pellicola")],
   ["fd-riflesso", m("Riflesso e galleggiamento")],
   ["fd-movimento", m("Movimento")],
-  ["fd-vetro", m("Vetro")],
+  ["fd-trasparenza", m("Trasparenza")],
   ["fd-colore", m("Colore")],
   ["fd-tipografia", m("Tipografia")],
   ["fd-paletti", m("Paletti")],
@@ -350,9 +350,9 @@ export function renderFoundations(): TemplateResult {
         </p>`,
     )}
     ${section(
-      "vetro",
+      "trasparenza",
       l("Materiale"),
-      l("Vetro"),
+      l("Trasparenza"),
       l(
         "Solo gli strati sospesi sono traslucidi: menu e azioni del FAB. Sotto c'è sempre una versione opaca di riserva, che si attiva se il browser non supporta backdrop-filter, sui dispositivi lenti e con prefers-reduced-transparency.",
       ),

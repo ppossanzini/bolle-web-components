@@ -402,9 +402,9 @@ const messages: Record<string, string> = {
   "Giorno": "Day",
   "Gonfia un tema da un solo colore.": "Inflate a theme from a single color.",
   "Gradiente conico completo": "Full conic gradient",
-  "Gel · .italia": "Gel · .italia",
-  "Con Gel la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.":
-    "With Gel the compact density brings targets to 36px, below the 44px of WCAG 2.5.5 (AAA): decide whether the service can accept it.",
+  "Vetro · .italia": "Vetro · .italia",
+  "Con Vetro la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.":
+    "With Vetro the compact density brings targets to 36px, below the 44px of WCAG 2.5.5 (AAA): decide whether the service can accept it.",
   "Bolle non include dati Pantone, che sono proprietari: importa la palette di cui hai la licenza come JSON o CSV con codice, nome ed esadecimale.":
     "Bolle ships no Pantone data, which is proprietary: import the palette you hold a licence for as JSON or CSV with code, name and hex.",
   "Cerca per codice o nome":
@@ -431,6 +431,14 @@ const messages: Record<string, string> = {
     "Theme generated from {code}",
   "Usa come seme":
     "Use as seed",
+  "Il seme può arrivare anche da una palette con nome: i colori CSS, Design System .italia o la palette del tuo marchio, importata come JSON o CSV.":
+    "The seed can also come from a named palette: the CSS colours, Design System .italia or your brand palette, imported as JSON or CSV.",
+  "Apri i design token":
+    "Open the design tokens",
+  "Vetro per la pubblica amministrazione":
+    "Vetro for the public sector",
+  "con data-variant=\"vetro\" i componenti prendono l'aspetto di Design System .italia, angoli squadrati e regole di accessibilità più rigide.":
+    "with data-variant=\"vetro\" the components take the Design System .italia look, square corners and stricter accessibility rules.",
   "Grafite": "Graphite",
   "Grassetto": "Bold",
   "Gruppo con selezione singola o multipla, navigazione da tastiera e geometria connessa.":
@@ -841,7 +849,7 @@ const messages: Record<string, string> = {
   "Verifica la resa da destra a sinistra con il pulsante {rtl} nella barra in alto.":
     "Check the right-to-left rendering with the {rtl} button in the top bar.",
   "Verticale": "Vertical",
-  "Vetro": "Glass",
+  "Trasparenza": "Glass",
   "Viola": "Violet",
   "Vista": "View",
   "Volume": "Volume",

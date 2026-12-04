@@ -19,6 +19,46 @@
   "geometryPolicy": "48 CSS pixel minimum action targets; project adaptations and unsupported variants documented in README",
   "changes": [
     {
+      "date": "2026-12-04",
+      "classification": "breaking",
+      "description": "The public-administration variant introduced as Gel is renamed Vetro: `data-variant=\"vetro\"`, `bolle-web-components/vetro.css`, `npm run vetro`, `vetroScheme` and `VETRO_ITALIA` in `bolle-web-components/colors`, `--vetro-typeface-serif`. An application that loaded `gel.css` or set `data-variant=\"gel\"` switches to the new names; nothing else changes. On the documentation site the Bolle foundation of translucent surfaces is labelled Trasparenza in Italian (still Glass in English), so Vetro names the variant only; its tokens stay `--bb-glass-opacity` and `--bb-glass-blur`."
+    },
+    {
+      "date": "2026-12-04",
+      "classification": "additive",
+      "description": "Named palettes in `bolle-web-components/colors`: `OPEN_PALETTES` ships the CSS named colours (139) and the Design System .italia palette (34 entries); `parsePalette` reads a palette from JSON (array of `{ code, name?, hex }`, `{ name?, source?, colors }` or a `{ code: hex }` map) or CSV with code, name and hex columns in any order; `nearestColors` ranks entries by OKLab distance, `searchPalette` filters by code, name or hex, with `colorDistance`, `oklab` and `normalizeHex`. No Pantone data is shipped, because Pantone values are proprietary: an application imports the palette it holds a licence for. The token page of the site adds a named palette picker that makes a colour the seed or the exact primary, every role editor can pick from the same palettes, and imported palettes stay in the browser."
+    },
+    {
+      "date": "2026-12-03",
+      "classification": "fix",
+      "description": "Indeterminate linear progress indicator: the rotation meant for the circular indicator also matched the linear track, so the whole bar spun around its centre like a line sweeping across the page. The rotation and its reduced-motion opt-out now apply to `.circle.indeterminate` only; the linear indicator slides its bar as intended."
+    },
+    {
+      "date": "2026-12-03",
+      "classification": "corrective",
+      "description": "Modal surfaces always read against what lies behind them: `bolle-dialog`, the sheets and the modal date and time pickers take `surface-container-lowest` in light themes (white instead of a mid grey) and `surface-container-high` in dark, where the lowest container is the darkest, so filled fields inside still show; a 1px `outline-variant` outline draws the edge. New tokens `--md-comp-dialog-container-color`, `--md-comp-dialog-outline` and `--md-comp-dialog-scrim-opacity` (0.32 by default, 0.5 in Vetro)."
+    },
+    {
+      "date": "2026-12-03",
+      "classification": "additive",
+      "description": "Shape tokens per component, so a variant can square the controls that are pills by default without touching circles and tracks: `--bolle-<component>-shape` for segmented buttons, split button, search, navigation indicator, navigation drawer item, sidebar indicator, FAB menu item, snackbar and tooltip actions, toolbar, picker trigger, pagination page and breadcrumb ellipsis, beside the existing `--bolle-button-shape` and `--bb-list-item-shape`; the Schiuma components gain `--bb-kanban-count-radius`, `--bb-kanban-note-radius`, `--bb-gantt-radius`, `--bb-gantt-note-radius`, `--bb-dag-node-radius`, `--bb-dag-icon-radius`, `--bb-dashboard-icon-radius` and `--bb-dashboard-note-radius`. Defaults keep the previous geometry."
+    },
+    {
+      "date": "2026-12-03",
+      "classification": "additive",
+      "description": "`bolle-web-components/colors`, a separate entry point with the theme generator that writes `tokens.css`: `bolleScheme(seed, options)` returns the roles of one scheme, `bolleThemeCss(seed)` a stylesheet with light, dark and the medium and high contrast presets, `applyBolleTheme` applies a scheme at runtime, `BOLLE_COLOR_ROLES` lists the roles. Options `dark`, `contrast`, `variant`, `fullChroma` (on by default: the primary palette keeps the seed chroma, where Material schemes cap it and look pastel), `keepSeed` and `surfaces`. The generated default theme matches `tokens.css` role for role. The components bundle does not include it."
+    },
+    {
+      "date": "2026-12-03",
+      "classification": "additive",
+      "description": "Vetro (introduced as Gel), an opt-in variant for public-administration services in `vetro.css`, enabled by `data-variant=\"vetro\"` on the root and combinable with `data-theme`, `data-contrast` and `data-density`. Look: Design System .italia colours on the M3 roles (primary `#0066CC`, error `#CC334D`, success `#008055`, text `#262626`; warning `#CC7A00` misses 4.5:1 and takes a darker tone of its palette), Titillium Web with Lora as `--vetro-typeface-serif`, 4px corners, no tail, film, reflection or glass, neutral shadows. Stricter accessibility: no squish, wobble, inflate, pop or bob whatever the system setting, 3px solid focus in the primary role, selectable text inside components, underlined links, darker modal scrim. The dark theme, the contrast presets and the shadows are Vetro extensions, not .italia tokens, and no conformance is claimed. New switches in `tokens.css` read by the components: `--bb-user-select`, `--bb-link-decoration`, `--bb-inflate-scale`, `--bb-pop-scale`, `--bb-bob-rotate`, with `--bb-focus-width` and `--bb-focus-color` on every control outline. The site offers Vetro in the colour scheme selector, its own chrome follows the 4px corners through `--site-shape`, and choosing the compact density with Vetro warns that targets drop to 36px, below WCAG 2.5.5 (AAA)."
+    },
+    {
+      "date": "2026-11-23",
+      "classification": "additive",
+      "description": "The token export carries the compact density: the CSS appends a `:root[data-density=\"compact\"]` block with every `--md-comp-*` length scaled to three quarters (110 tokens), and the JSON (version 2) lists the same values under `dimensions`. An application turns the compact UI on with `data-density=\"compact\"` on the root. The site applies the density the same way instead of inline overrides, so what the preview shows is what the export contains."
+    },
+    {
       "date": "2026-11-26",
       "classification": "additive",
       "description": "`bolle-dag` adds a directed acyclic graph editor to the Schiuma group: nodes with an icon, label, description, badge and free or typed ports, curved links with arrowheads, a palette of node types declared in `kinds`, a layered layout in horizontal or vertical orientation, a map, zoom and view movement, rectangle selection, duplication, deletion and history. The editor applies every change to its own `nodes` and `edges` and reports it with `dag-change`. A loop is always refused; `constraints` adds the rules of the application — port types and limits, node limits, `canConnect`, `canAdd`, `canDelete`, `canDeleteEdge` — and every refusal shows its reason while dragging, in the menu and with `dag-connection-rejected`. `overrides` replaces the default behaviour of an operation through a function that receives the request and `apply`; the `node-{id}` slot adds content to a node. Every action has a keyboard path, including linking from the node menu. Texts in English, Italian, French and Simplified Chinese."

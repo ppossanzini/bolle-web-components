@@ -87,9 +87,9 @@ import {
   SHAPE_TOKENS,
   DEFAULT_THEME_PRESET,
   THEME_PRESETS,
-  GEL_PRESET_ID,
+  VETRO_PRESET_ID,
   applyVariant,
-  gelColors,
+  vetroColors,
   DENSITY_PRESETS,
   densityPreset,
   type Density,
@@ -2004,10 +2004,10 @@ export class DocsApp extends LitElement {
   }
 
   private generateHct = () => {
-    // Gel keeps the .italia palettes: only the contrast level changes the scheme.
+    // Vetro keeps the .italia palettes: only the contrast level changes the scheme.
     const colors =
-      this.presetId === GEL_PRESET_ID
-        ? gelColors(this.activeTheme, this.contrast)
+      this.presetId === VETRO_PRESET_ID
+        ? vetroColors(this.activeTheme, this.contrast)
         : hctScheme(this.tokenSet.colors.primary, this.activeTheme, {
             contrast: this.contrast,
             keepSeed: this.keepSeed,
@@ -2775,8 +2775,8 @@ export class DocsApp extends LitElement {
     const { hex, code, action } = (
       event as CustomEvent<{ hex: string; code: string; action: string }>
     ).detail;
-    // Gel keeps the .italia palettes: a chosen seed leaves it for the default preset.
-    if (this.presetId === GEL_PRESET_ID) {
+    // Vetro keeps the .italia palettes: a chosen seed leaves it for the default preset.
+    if (this.presetId === VETRO_PRESET_ID) {
       this.presetId = DEFAULT_THEME_PRESET.id;
       applyVariant(this.presetId);
     }
@@ -2978,11 +2978,11 @@ export class DocsApp extends LitElement {
         )}
       </p>
       ${
-        this.presetId === GEL_PRESET_ID && this.density === "compact"
+        this.presetId === VETRO_PRESET_ID && this.density === "compact"
           ? html`<p class="hct-hint" role="status">
               ${ti("alert-triangle")}
               ${l(
-                "Con Gel la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.",
+                "Con Vetro la densità compatta porta i bersagli a 36px, sotto i 44px del criterio WCAG 2.5.5 (AAA): valuta se il servizio può accettarlo.",
               )}
             </p>`
           : ""

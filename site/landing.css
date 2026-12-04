@@ -574,6 +574,15 @@
   color: color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 80%, transparent);
 }
 
+/* On the inverse band the primary reads too dark: links take the inverse primary. */
+.landing-ink-band .landing-link {
+  color: var(--md-sys-color-inverse-primary);
+}
+
+.landing-ink-band .landing-link:focus-visible {
+  outline-color: var(--md-sys-color-inverse-primary);
+}
+
 .landing-columns {
   display: flex;
   flex-wrap: wrap;
